@@ -169,3 +169,39 @@ if (contactForm) {
         contactForm.reset();
     });
 }
+
+// Theme Toggle
+const themeToggle = document.getElementById('theme-toggle');
+const themeIcon = themeToggle.querySelector('i');
+
+function toggleTheme() {
+    const body = document.body;
+    const isLight = body.classList.contains('light-mode');
+    
+    // Add rotating class for animation
+    themeToggle.classList.add('rotating');
+    
+    setTimeout(() => {
+        if (isLight) {
+            body.classList.remove('light-mode');
+            themeIcon.className = 'fas fa-moon';
+            localStorage.setItem('theme', 'dark');
+        } else {
+            body.classList.add('light-mode');
+            themeIcon.className = 'fas fa-sun';
+            localStorage.setItem('theme', 'light');
+        }
+        themeToggle.classList.remove('rotating');
+    }, 150);
+}
+
+if (themeToggle) {
+    themeToggle.addEventListener('click', toggleTheme);
+}
+
+// Load saved theme
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme === 'light') {
+    document.body.classList.add('light-mode');
+    themeIcon.className = 'fas fa-sun';
+}

@@ -14,6 +14,16 @@
     --transition: all 0.3s ease;
 }
 
+.light-mode {
+    --bg-dark: #ffffff;
+    --bg-card: rgba(0, 0, 0, 0.05);
+    --text-main: #000000;
+    --text-muted: #666666;
+    --glass-bg: rgba(0, 0, 0, 0.03);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -73,6 +83,10 @@ nav {
     border-bottom: 1px solid var(--glass-border);
 }
 
+.light-mode nav {
+    background: rgba(255, 255, 255, 0.8);
+}
+
 .logo {
     font-size: 1.8rem;
     font-weight: 800;
@@ -109,6 +123,39 @@ nav {
 .member-portal-btn:hover {
     transform: translateY(-3px);
     box-shadow: 0 5px 25px rgba(0, 230, 118, 0.5);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.theme-toggle-btn {
+    background: none;
+    border: none;
+    color: var(--text-main);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle-btn:hover {
+    background: var(--glass-bg);
+    transform: scale(1.1);
+}
+
+.theme-toggle-btn i {
+    transition: transform 0.3s ease;
+}
+
+.theme-toggle-btn.rotating i {
+    transform: rotate(180deg);
 }
 
 /* Slider Section */
